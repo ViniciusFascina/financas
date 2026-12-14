@@ -1,0 +1,18 @@
+{
+  "name": "financas",
+  "version": "0.1.0",
+  "description": "Controle de finanças pessoais local: importa OFX do Nubank (conta e cartão), categoriza e gera relatório mensal.",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "import": "node --no-warnings src/cli.js import",
+    "report": "node --no-warnings src/cli.js report",
+    "pending": "node --no-warnings src/cli.js pending",
+    "classify": "node --no-warnings src/cli.js classify",
+    "reapply": "node --no-warnings src/cli.js reapply",
+    "ui": "node --no-warnings src/server.js"
+  }
+}

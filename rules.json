@@ -1,0 +1,19 @@
+[
+  { "pattern": "^(Aplicação|Resgate) RDB", "category": "Investimento (RDB)", "internal": true },
+  { "pattern": "^Pagamento recebido$", "category": "Pagamento de fatura", "internal": true },
+  { "pattern": "pagamento.{0,20}fatura", "category": "Pagamento de fatura", "internal": true },
+  { "pattern": "^Valor adicionado na conta por cartão de crédito", "category": "Pix no crédito (par)", "internal": true },
+
+  { "pattern": "^IOF de ", "category": "Impostos e taxas" },
+
+  { "pattern": "SPOTIFY|YOUTUBE|ANTHROPIC|NETFLIX|DISNEY", "category": "Assinaturas" },
+  { "pattern": "iFood|RESTAURANTE", "category": "Restaurantes e delivery" },
+  { "pattern": "SHOPPER|SUPERMERCADO|HORTIFRUTI", "category": "Mercado" },
+  { "pattern": "PADARIA", "category": "Padaria e lanches" },
+  { "pattern": "FARMACIA|DROGASIL|DROGARIA", "category": "Farmácia" },
+  { "pattern": "CLINICA|ODONTO|RADIOCLINIC", "category": "Saúde" },
+  { "pattern": "99 TECNOLOGIA", "category": "Transporte" },
+  { "pattern": "CLARO", "category": "Telefonia e internet" },
+  { "pattern": "YAMAHA.*CONSORCIO", "category": "Consórcio" },
+  { "pattern": "AMAZON|PIX Marketplace", "category": "Compras online" }
+]

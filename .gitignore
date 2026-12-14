@@ -1,0 +1,5 @@
+data/
+*.ofx
+*.csv
+node_modules/
+rules.user.json

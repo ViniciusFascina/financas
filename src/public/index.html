@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Finanças</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>Finanças</h1>
+    <nav class="tabs">
+      <button class="tab active" data-tab="resumo">Resumo</button>
+      <button class="tab" data-tab="mes">Mês</button>
+      <button class="tab" data-tab="pendentes">Pendentes <span id="pending-badge" class="badge" hidden></span></button>
+      <button class="tab" data-tab="importar">Importar</button>
+      <button class="tab" data-tab="regras">Regras</button>
+    </nav>
+  </header>
+
+  <main>
+    <div id="toast" class="toast" hidden></div>
+
+    <section id="tab-resumo" class="panel">
+      <div id="resumo-tiles" class="tiles"></div>
+      <div class="card">
+        <h2>Receitas x despesas por mês</h2>
+        <div id="resumo-chart" class="chart"></div>
+      </div>
+      <div class="card">
+        <table id="resumo-table" class="table">
+          <thead>
+            <tr><th>Mês</th><th class="num">Receitas</th><th class="num">Despesas</th><th class="num">Saldo</th><th class="num">Linhas</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="tab-mes" class="panel" hidden>
+      <div class="card">
+        <div class="row-between">
+          <h2>Detalhe do mês</h2>
+          <select id="mes-select"></select>
+        </div>
+        <div class="cols">
+          <div>
+            <h3>Despesas por categoria</h3>
+            <div id="mes-expenses" class="chart"></div>
+          </div>
+          <div>
+            <h3>Receitas por categoria</h3>
+            <div id="mes-income" class="chart"></div>
+          </div>
+        </div>
+        <div id="mes-internal-wrap" hidden>
+          <h3>Movimentações internas (fora do resultado)</h3>
+          <div id="mes-internal" class="chart"></div>
+        </div>
+        <p id="mes-saldo" class="saldo"></p>
+      </div>
+    </section>
+
+    <section id="tab-pendentes" class="panel" hidden>
+      <div class="card">
+        <h2>Contrapartes sem categoria</h2>
+        <table id="pendentes-table" class="table">
+          <thead>
+            <tr><th>Contraparte</th><th class="num">Qtd</th><th class="num">Total</th><th>Período</th><th>Classificar</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+        <p id="pendentes-empty" class="muted" hidden>Tudo categorizado.</p>
+      </div>
+    </section>
+
+    <section id="tab-importar" class="panel" hidden>
+      <div class="card">
+        <h2>Importar extrato (.ofx)</h2>
+        <p class="muted">Baixe o extrato da conta e/ou a fatura do cartão no app do Nubank e solte os arquivos aqui.</p>
+        <div id="dropzone" class="dropzone">
+          <p>Arraste os arquivos .ofx aqui, ou</p>
+          <label class="btn">
+            Escolher arquivos
+            <input id="file-input" type="file" accept=".ofx" multiple hidden />
+          </label>
+        </div>
+        <ul id="import-results" class="results"></ul>
+      </div>
+    </section>
+
+    <section id="tab-regras" class="panel" hidden>
+      <div class="card">
+        <h2>Suas regras</h2>
+        <p class="muted">Criadas pelo botão "Classificar" na aba Pendentes. Têm prioridade sobre as padrão.</p>
+        <table class="table">
+          <thead><tr><th>Padrão</th><th>Categoria</th><th>Interna</th><th></th></tr></thead>
+          <tbody id="rules-user"></tbody>
+        </table>
+      </div>
+      <div class="card">
+        <h2>Regras padrão</h2>
+        <table class="table">
+          <thead><tr><th>Padrão</th><th>Categoria</th><th>Interna</th></tr></thead>
+          <tbody id="rules-default"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
